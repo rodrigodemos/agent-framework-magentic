@@ -1,0 +1,38 @@
+# Agent definitions for the Magentic workflow.
+# Each agent is created by the factory based on this configuration.
+# To add a new agent, add an entry here and create its prompt file in config/prompts/.
+
+agents:
+  - name: ResearcherAgent
+    description: "Specialist in research, information gathering, and fact-finding"
+    prompt_file: researcher.md
+    client_type: chat  # chat | responses
+    model: null  # null = use default AZURE_OPENAI_CHAT_DEPLOYMENT_NAME
+
+  - name: WriterAgent
+    description: "Expert in writing clear, structured, and engaging content"
+    prompt_file: writer.md
+    client_type: chat
+    model: null
+
+  - name: ReviewerAgent
+    description: "Critical reviewer who evaluates quality, accuracy, and completeness"
+    prompt_file: reviewer.md
+    client_type: chat
+    model: null
+
+  - name: CoderAgent
+    description: "Writes and executes code for data analysis, computation, and automation"
+    prompt_file: coder.md
+    client_type: responses  # Uses Responses API for code interpreter tool
+    model: null
+    tools:
+      - code_interpreter
+
+# Manager agent configuration (the Magentic orchestrator)
+manager:
+  name: MagenticManager
+  description: "Orchestrator that plans, delegates, and tracks progress across the team"
+  prompt_file: manager.md
+  client_type: chat
+  model: null

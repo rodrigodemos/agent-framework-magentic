@@ -1,0 +1,23 @@
+# Magentic workflow configuration.
+# These settings control the MagenticBuilder orchestration behavior.
+
+# Maximum number of orchestration rounds before the workflow stops
+max_round_count: 10
+
+# Number of consecutive stalls before triggering a replan
+max_stall_count: 3
+
+# Maximum number of plan resets allowed
+max_reset_count: 2
+
+# Emit intermediate agent outputs for real-time streaming.
+# When true, magentic_orchestrator events show internal agent-to-agent chatter.
+# Set to false for DevUI (avoids serialization errors and noisy output).
+# Set to true for CLI/programmatic use to observe agent collaboration.
+intermediate_outputs: false
+
+# Human-in-the-loop: pause for plan review before execution
+enable_plan_review: false
+
+# Human-in-the-loop: pause when workflow stalls instead of auto-replanning
+enable_human_input_on_stall: false

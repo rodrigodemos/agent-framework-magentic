@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "agent-framework-magentic"
+version = "0.1.0"
+description = "Multi-agent solution using Magentic orchestration with Microsoft Agent Framework"
+requires-python = ">=3.10"
+dependencies = [
+    "agent-framework[all]>=0.1.0a1",
+    "azure-identity>=1.17.0",
+    "azure-monitor-opentelemetry>=1.6.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]

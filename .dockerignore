@@ -1,0 +1,36 @@
+# Git
+.git/
+.gitignore
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Infrastructure & CI/CD (not needed in container)
+infra/
+.github/
+
+# Docs & config not needed at runtime
+*.md
+!config/**/*.md
+
+# Environment
+.env
+.env.sample
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
